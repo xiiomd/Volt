@@ -11628,12 +11628,16 @@ html[data-volt-touch='on'] .volt-touch-chat-send:focus-visible::before {
         right: 0 !important;
     }
 
-    /* The 28 px circle has the cross of the friends list and the info sheets. */
+    /* The 28 px circle has the cross of the friends list and the info sheets. A smaller close button (the 20 px button
+       of the mod tools drawer) gets the cross at its own size; a wider cross would stick out on the right and sit off
+       centre in the circle. */
     html[data-volt-touch='on'] [data-volt-part='window-close']::before {
         width: 28px !important;
         height: 28px !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
         border-radius: 0 !important;
-        background: var(--lg-close-cross) center / 28px 28px no-repeat !important;
+        background: var(--lg-close-cross) center / contain no-repeat !important;
         transform: none !important;
     }
 
