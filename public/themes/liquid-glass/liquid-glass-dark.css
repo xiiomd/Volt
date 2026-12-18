@@ -593,6 +593,53 @@ html:where([data-volt-color-scheme='dark'])[data-volt-device='phone'] .volt-navi
     filter: none;
 }
 
+/* The group overview, the friend invite list and the info cards are AIR panels with light fills. In dark mode they
+   take the glass card colours, and their dark text is drawn light like in the other group windows. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__navigation, .volt-groups-overview-row, .volt-group-invite-friends__row, .volt-group-info__card) {
+        --air-border-color: var(--lg-card) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__list, .volt-group-invite-friends__list) {
+        --air-border-color: var(--lg-card-sunken) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav-selection {
+        --air-border-color: var(--lg-card-soft) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav:hover .volt-groups-overview__nav-selection {
+        --air-border-color: var(--lg-select-hover) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview__nav.is-selected .volt-groups-overview__nav-selection {
+        --air-border-color: #367e98 !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview__navigation-line, .volt-groups-overview-row__line) {
+        background: var(--lg-hairline-strong) !important;
+    }
+
+    :where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) [style*='mix-blend-mode: multiply'] {
+        mix-blend-mode: screen !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) :is(.volt-groups-overview, .volt-group-invite-friends, .volt-group-info) [style*='mix-blend-mode: multiply'] canvas {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* The role badge of a group row keeps its own colour and dark ink. */
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role [style*='mix-blend-mode: multiply'] {
+        mix-blend-mode: multiply !important;
+    }
+}
+
+:where(html[data-volt-color-scheme='dark']) .volt-groups-overview-row__role [style*='mix-blend-mode: multiply'] canvas {
+    filter: none;
+}
+
 @layer volt-theme-force {
     :where(html[data-volt-color-scheme='dark']) .volt-group-native__tab:hover [data-native-text] > span {
         color: var(--lg-text) !important;
