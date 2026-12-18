@@ -9892,12 +9892,12 @@ html:not([data-volt-touch='on']) .volt-wired--official .volt-wired__shell-close 
         background: var(--lg-card) !important;
     }
 
-    .volt-forum__message-text[style*='255, 242, 217'] {
+    .volt-forum__message-text:is([style*='255, 242, 217'], [style*='255, 244, 217']) {
         background: var(--lg-select-soft) !important;
     }
 }
 
-:is(.volt-forum__message-author[style*='198, 239, 249'], .volt-forum__message-text:is([style*='255, 255, 255'], [style*='255, 242, 217'])) canvas {
+:is(.volt-forum__message-author[style*='198, 239, 249'], .volt-forum__message-text:is([style*='255, 255, 255'], [style*='255, 242, 217'], [style*='255, 244, 217'])) canvas {
     mix-blend-mode: var(--lg-picture-blend);
     filter: grayscale(1) brightness(1.12) var(--lg-picture-flip);
 }
