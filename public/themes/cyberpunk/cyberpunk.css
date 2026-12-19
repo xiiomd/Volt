@@ -2769,6 +2769,13 @@ html[data-volt-touch='on'] .volt-friends-touch .vft-button.invite::after {
     background: var(--lg-card);
 }
 
+/* The group search box draws the white Illumina input skin around its field; here it is a dark field with a cyan edge. */
+.volt-group-search {
+    border-image: none;
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px rgba(62, 243, 255, 0.5);
+}
+
 /* The tabs of the group manager and the steps of group create are text tabs like every other tab row: live mono
    capitals, the chosen one cyan with an underline. */
 .volt-group-native__tab,
