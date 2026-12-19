@@ -1310,6 +1310,11 @@ input[type='radio']:active {
     color: #1c7fa8;
 }
 
+/* The custom context menu of a wired keeps the dark Habbo bubble behind its title, so the title stays light there. */
+:where(html:not([data-volt-color-scheme='dark'])) .volt-wired-context-menu__title::after {
+    color: #ffffff;
+}
+
 [data-volt-part='menu-item'].disabled {
     color: var(--lg-text-muted);
     background: var(--lg-card-soft);
