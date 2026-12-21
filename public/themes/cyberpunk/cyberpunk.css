@@ -261,6 +261,12 @@ html:not([lang]) {
     filter: var(--cp-picture-lift);
 }
 
+/* The column headings of the Variable Leaderboard stand on its own light grey AIR header bar, which keeps its colours in
+   every look: lifting their dark ink made them light grey on light grey. */
+.volt-variable-leaderboard__bar :is([data-native-text] > canvas, span > canvas[aria-hidden='true'][style*='pixelated']) {
+    filter: none;
+}
+
 
 /* ------------------------------------------------------------------ */
 /* Tabs drawn as text pictures show their live text, like the titles   */
