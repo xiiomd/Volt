@@ -2085,3 +2085,77 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         border-radius: 0 6px 6px 0 !important;
     }
 }
+
+/* Contract editors (Payment, Trade, Reward) and "Add contract element": the boxes, the furni table and the buttons
+   are parts of the dark window. On desktop the boxes are drawn skins, which are not shown. */
+:where(html[data-volt-color-scheme='dark']) {
+    :is(.wired-contract__rule, .wired-contract__node-edit, .wired-contract__item-table, .wired-contract__remove-node, .wired-contract__remove-rule) > .wired-contract__skin {
+        opacity: 0;
+    }
+
+    :is(.wired-contract__rule, .wired-contract__node-edit, .wired-contract__item-table) {
+        border: 0;
+        border-radius: var(--lg-radius-sm);
+        background: var(--lg-card);
+        box-shadow: inset 0 0 0 1px var(--lg-hairline-strong);
+        color: var(--lg-text);
+    }
+
+    :is(.wired-contract__remove-node, .wired-contract__remove-rule) {
+        border-color: var(--lg-hairline-strong);
+        border-radius: var(--lg-radius-full);
+        background: var(--lg-card-soft);
+    }
+
+    :is(.wired-contract__section, .wired-contract__footer) {
+        border-top-color: var(--lg-hairline-strong);
+    }
+
+    .wired-contract__error {
+        color: var(--lg-danger);
+    }
+
+    .wired-contract__item-heading {
+        border-bottom-color: var(--lg-hairline);
+        background: transparent;
+    }
+
+    .wired-contract__item-row {
+        background: transparent;
+        color: var(--lg-text);
+    }
+
+    .wired-contract__item-row[data-even='true'] {
+        background: var(--lg-card-soft);
+    }
+
+    .wired-contract__item-row[aria-selected='true'] {
+        background: var(--lg-select-soft);
+    }
+}
+
+html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .wired-contract__footer {
+    background: transparent;
+}
+
+@layer volt-theme-force {
+    :where(html[data-volt-color-scheme='dark']) {
+        .wired-contract .volt-chest__btn {
+            border: 0 !important;
+            border-image: none !important;
+            border-radius: var(--lg-radius-full) !important;
+            background: var(--lg-card) !important;
+            box-shadow: inset 0 0 0 1px var(--lg-hairline-strong) !important;
+            color: var(--lg-text) !important;
+            image-rendering: auto !important;
+        }
+
+        .wired-contract .volt-chest__btn:hover:not(:disabled) {
+            background: var(--lg-select-hover) !important;
+        }
+
+        .wired-contract .volt-chest__btn:active:not(:disabled) {
+            background: var(--lg-card-sunken) !important;
+        }
+    }
+}
