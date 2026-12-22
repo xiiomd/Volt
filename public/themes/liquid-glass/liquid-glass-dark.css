@@ -2085,3 +2085,9 @@ html:where([data-volt-color-scheme='dark'])[data-volt-touch='on'] .volt-inventor
         border-radius: 0 6px 6px 0 !important;
     }
 }
+
+/* The open list of a Wired drop-down draws the white AIR skin over the dark card of the theme, so its items are
+   light on white. The skin is not shown. */
+:where(html[data-volt-color-scheme='dark']) .habbo-dropmenu-popup.habbo-dropmenu--illumina > canvas.native-skin {
+    opacity: 0;
+}
