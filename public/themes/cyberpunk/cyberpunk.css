@@ -5330,3 +5330,76 @@ html[data-volt-touch='on'] .draggable-window[data-volt-window-mode='sheet'] > :n
         pointer-events: none;
     }
 }
+
+/* Wired chests (Furni Chest, Coin Chest) and their settings, upgrade and info windows: the AIR bands, panels and
+   fields are parts of the dark window. The AIR layout and sizes stay. */
+.volt-chest-air,
+.volt-chest-preset {
+    color: var(--lg-text);
+}
+
+.volt-chest-air__header::before,
+.volt-chest-air__footer::before {
+    background: var(--lg-card-soft);
+    border-color: var(--lg-hairline);
+}
+
+.volt-chest-air__splitter,
+.volt-chest-preset__footer,
+.volt-chest-preset::after {
+    background: var(--lg-hairline);
+}
+
+.volt-chest-air__footer::after {
+    border-color: transparent;
+    border-image: none;
+    background: none;
+}
+
+.volt-chest-air__grid-border,
+.volt-chest-air__preview-border,
+.volt-chest-preset__box {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-chest-air__item-border {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline);
+}
+
+.volt-chest-air__item:hover .volt-chest-air__item-border {
+    background: var(--lg-select-soft);
+    box-shadow: inset 0 0 0 1px var(--lg-select-edge);
+}
+
+.volt-chest-air__input-border,
+.volt-chest-preset__field {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-sm);
+    background: var(--lg-card-sunken);
+    box-shadow: inset 0 0 0 1px var(--lg-control-edge);
+}
+
+.volt-chest-air__bubble::before {
+    border-color: transparent;
+    border-image: none;
+    border-radius: var(--lg-radius-card);
+    background: var(--lg-card);
+    box-shadow: inset 0 0 0 1px var(--lg-hairline-strong), var(--lg-shadow-window);
+}
+
+.volt-chest-air__bubble-rule {
+    color: var(--lg-text);
+}
+
+.volt-chest-upgrade-air .volt-chest-upgrade-air__warning {
+    color: var(--lg-text);
+}
